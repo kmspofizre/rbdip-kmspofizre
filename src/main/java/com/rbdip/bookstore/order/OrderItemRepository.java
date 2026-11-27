@@ -1,11 +1,13 @@
 package com.rbdip.bookstore.order;
 
-import java.util.List;
 import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.Query;
+import org.springframework.data.repository.query.Param;
 
 public interface OrderItemRepository extends JpaRepository<OrderItem, Long> {
-
-    // Намеренно нет @EntityGraph/JOIN FETCH-варианта - используется в цикле
-    // контроллером, что и создаёт N+1 (см. OrderController#listOrders).
-    List<OrderItem> findByOrderId(Long orderId);
+    @Query("select count(i) > 0 from OrderItem i join i.order o join o.customer c "
+            + "where i.product.id = :productId and "
+            + "(case when c.lastName = '' then c.firstName "
+            + "else concat(c.firstName, ' ', c.lastName) end) = :customerName")
+    boolean wasPurchased(@Param("customerName") String customerName, @Param("productId") Long productId);
 }

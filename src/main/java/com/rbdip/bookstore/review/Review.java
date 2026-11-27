@@ -27,18 +27,23 @@ public class Review {
 
     private String comment;
 
+    @Column(name = "verified_purchase", nullable = false)
+    private boolean verifiedPurchase;
+
     @Column(name = "created_at", nullable = false)
-    private Instant createdAt = Instant.now();
+    private Instant createdAt;
 
     protected Review() {
         // for JPA
     }
 
-    public Review(Long productId, String authorName, Integer rating, String comment) {
+    public Review(Long productId, String authorName, Integer rating, String comment, boolean verifiedPurchase) {
         this.productId = productId;
         this.authorName = authorName;
         this.rating = rating;
         this.comment = comment;
+        this.verifiedPurchase = verifiedPurchase;
+        this.createdAt = Instant.now();
     }
 
     public Long getId() {
@@ -59,5 +64,9 @@ public class Review {
 
     public String getComment() {
         return comment;
+    }
+
+    public boolean isVerifiedPurchase() {
+        return verifiedPurchase;
     }
 }
